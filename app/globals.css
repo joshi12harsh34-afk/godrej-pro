@@ -1,0 +1,221 @@
+/* Fonts are now loaded via next/font in layout.tsx */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm White Luxury Palette */
+    --background: 40 33% 98%;
+    --foreground: 30 10% 15%;
+    --card: 40 30% 99%;
+    --card-foreground: 30 10% 15%;
+    --popover: 40 30% 99%;
+    --popover-foreground: 30 10% 15%;
+    --primary: 40 25% 94%;
+    --primary-foreground: 30 10% 15%;
+    --secondary: 43 35% 65%;
+    --secondary-foreground: 30 10% 15%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 30 8% 45%;
+    --accent: 43 45% 55%;
+    --accent-foreground: 40 33% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 33% 98%;
+    --border: 40 20% 90%;
+    --input: 40 20% 90%;
+    --ring: 43 45% 55%;
+    --radius: 0.75rem;
+    
+    /* Custom Colors */
+    --ivory: 40 33% 98%;
+    --cream: 40 25% 94%;
+    --champagne: 43 45% 55%;
+    --warm-gray: 30 8% 45%;
+    --soft-beige: 35 25% 88%;
+    --pearl: 40 20% 96%;
+    --charcoal: 30 10% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .text-champagne {
+    color: hsl(43, 45%, 55%);
+  }
+  
+  .bg-champagne {
+    background-color: hsl(43, 45%, 55%);
+  }
+  
+  .border-champagne {
+    border-color: hsl(43, 45%, 55%);
+  }
+  
+  .text-ivory {
+    color: hsl(40, 33%, 98%);
+  }
+  
+  .bg-ivory {
+    background-color: hsl(40, 33%, 98%);
+  }
+  
+  .bg-cream {
+    background-color: hsl(40, 25%, 94%);
+  }
+  
+  .bg-pearl {
+    background-color: hsl(40, 20%, 96%);
+  }
+  
+  .text-charcoal {
+    color: hsl(30, 10%, 20%);
+  }
+  
+  .glass-light {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+  
+  .shadow-luxury {
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+  }
+  
+  .shadow-champagne {
+    box-shadow: 0 4px 24px rgba(184, 154, 98, 0.15);
+  }
+}
+
+/* Custom scrollbar - light theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(40, 33%, 98%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(43, 35%, 65%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(43, 45%, 55%);
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(184, 154, 98, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(184, 154, 98, 0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Stagger animation delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
